@@ -37,30 +37,32 @@
   <view class="keys">
     <view class="row">
       <view class="key key-fn" hover-class="key-hover" bindtap="onClear">C</view>
-      <view class="key key-fn" hover-class="key-hover" data-op="÷" bindtap="onOperator">÷</view>
-      <view class="key key-fn" hover-class="key-hover" data-op="×" bindtap="onOperator">×</view>
-      <view class="key key-fn" hover-class="key-hover" data-op="-" bindtap="onOperator">−</view>
+      <view class="key key-fn" hover-class="key-hover" bindtap="onBackspace">⌫</view>
+      <view class="key key-fn" hover-class="key-hover" bindtap="onPercent">%</view>
+      <view class="key key-op" hover-class="key-hover" data-op="÷" bindtap="onOperator">÷</view>
     </view>
     <view class="row">
       <view class="key" hover-class="key-hover" data-d="7" bindtap="onDigit">7</view>
       <view class="key" hover-class="key-hover" data-d="8" bindtap="onDigit">8</view>
       <view class="key" hover-class="key-hover" data-d="9" bindtap="onDigit">9</view>
-      <view class="key key-op" hover-class="key-hover" data-op="+" bindtap="onOperator" style="grid-row: span 2">+</view>
+      <view class="key key-op" hover-class="key-hover" data-op="×" bindtap="onOperator">×</view>
     </view>
     <view class="row">
       <view class="key" hover-class="key-hover" data-d="4" bindtap="onDigit">4</view>
       <view class="key" hover-class="key-hover" data-d="5" bindtap="onDigit">5</view>
       <view class="key" hover-class="key-hover" data-d="6" bindtap="onDigit">6</view>
+      <view class="key key-op" hover-class="key-hover" data-op="-" bindtap="onOperator">−</view>
     </view>
     <view class="row">
       <view class="key" hover-class="key-hover" data-d="1" bindtap="onDigit">1</view>
       <view class="key" hover-class="key-hover" data-d="2" bindtap="onDigit">2</view>
       <view class="key" hover-class="key-hover" data-d="3" bindtap="onDigit">3</view>
-      <view class="key key-eq" hover-class="key-hover" bindtap="onEqual" style="grid-row: span 2">=</view>
+      <view class="key key-op" hover-class="key-hover" data-op="+" bindtap="onOperator">+</view>
     </view>
     <view class="row">
       <view class="key key-wide" hover-class="key-hover" data-d="0" bindtap="onDigit">0</view>
       <view class="key" hover-class="key-hover" data-d="." bindtap="onDigit">.</view>
+      <view class="key key-eq" hover-class="key-hover" bindtap="onEqual">=</view>
     </view>
   </view>
 </view>
