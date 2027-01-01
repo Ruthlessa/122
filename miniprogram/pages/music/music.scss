@@ -1,0 +1,265 @@
+page {
+  background: #14131a;
+  color: #e8e6f0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+
+.page {
+  padding: 32rpx 32rpx 60rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 搜索框 ===== */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: linear-gradient(145deg, #1e1d28, #22212e);
+  border: 2rpx solid rgba(139, 106, 255, 0.2);
+  border-radius: 48rpx;
+  padding: 20rpx 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+}
+
+.search-input {
+  flex: 1;
+  height: 56rpx;
+  font-size: 28rpx;
+  color: #e8e6f0;
+}
+
+.search-ph {
+  color: #5a5868;
+}
+
+.search-clear {
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  font-size: 36rpx;
+  color: #6f6d80;
+}
+
+.search-btn {
+  padding: 14rpx 36rpx;
+  background: linear-gradient(135deg, #7b5bff, #a89bff);
+  color: #ffffff;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  flex: none;
+  box-shadow: 0 4rpx 16rpx rgba(123, 91, 255, 0.3);
+}
+
+/* ===== 区块标题 ===== */
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 40rpx 0 20rpx;
+}
+
+/* ===== 歌曲列表 ===== */
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.song-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #1e1d28, #22212e);
+  padding: 28rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  transition: transform 0.15s;
+}
+
+.song-item:active {
+  transform: scale(0.98);
+}
+
+.song-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.song-name {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-artist {
+  font-size: 22rpx;
+  color: #6f6d80;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-play-icon {
+  font-size: 36rpx;
+  color: #a89bff;
+  padding-left: 20rpx;
+}
+
+/* ===== 空态 / 加载 ===== */
+.empty {
+  padding: 100rpx 0;
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  color: #9a98ad;
+  margin-bottom: 12rpx;
+}
+
+.empty-sub {
+  font-size: 24rpx;
+  color: #5a5868;
+}
+
+.loading {
+  padding: 40rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: #6f6d80;
+}
+
+/* ===== 播放器 ===== */
+.player {
+  margin-top: 48rpx;
+  background: linear-gradient(145deg, #1e1d28, #2a2545);
+  border-radius: 36rpx;
+  padding: 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.3);
+}
+
+.player-head {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.player-pic {
+  width: 130rpx;
+  height: 130rpx;
+  border-radius: 24rpx;
+  flex: none;
+  background: #2a2838;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.3);
+}
+
+.player-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 10rpx;
+}
+
+.player-artist {
+  font-size: 24rpx;
+  color: #9a98ad;
+}
+
+.player-toggle {
+  width: 88rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #7b5bff, #a89bff);
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 36rpx;
+  font-weight: 600;
+  flex: none;
+  box-shadow: 0 4rpx 20rpx rgba(123, 91, 255, 0.4);
+}
+
+.player-toggle-hover {
+  opacity: 0.7;
+  transform: scale(0.95);
+}
+
+/* ===== 进度条 ===== */
+.progress-bar {
+  height: 10rpx;
+  background: #2a2838;
+  border-radius: 5rpx;
+  margin-top: 36rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7b5bff, #a89bff);
+  border-radius: 5rpx;
+  transition: width 0.3s;
+}
+
+.progress-text {
+  font-size: 20rpx;
+  color: #6f6d80;
+  text-align: right;
+  margin-top: 10rpx;
+}
+
+/* ===== 下载按钮 ===== */
+.download-row {
+  margin-top: 32rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.download-btn {
+  padding: 18rpx 56rpx;
+  font-size: 26rpx;
+  color: #a89bff;
+  background: rgba(123, 91, 255, 0.15);
+  border: 2rpx solid rgba(139, 106, 255, 0.5);
+  border-radius: 48rpx;
+  transition: all 0.15s;
+}
+
+.download-btn.downloading {
+  opacity: 0.5;
+}
+
+.download-btn-hover {
+  opacity: 0.7;
+  transform: scale(0.96);
+}
+
+/* ===== 歌词 ===== */
+.lyric-box {
+  margin-top: 32rpx;
+  height: 400rpx;
+}
+
+.lyric-line {
+  padding: 14rpx 0;
+  font-size: 24rpx;
+  color: #5a5868;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.lyric-active {
+  color: #a89bff;
+  font-size: 28rpx;
+  font-weight: 600;
+}

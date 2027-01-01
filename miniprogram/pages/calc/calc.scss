@@ -1,0 +1,143 @@
+page {
+  background: #14131a;
+  color: #e8e6f0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+
+.page {
+  padding: 32rpx 32rpx 60rpx;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+/* ===== 显示区 ===== */
+.display {
+  background: linear-gradient(145deg, #1e1d28, #252335);
+  border-radius: 32rpx;
+  padding: 80rpx 40rpx;
+  margin-bottom: 40rpx;
+  min-height: 240rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.3);
+}
+
+.display-text {
+  font-size: 72rpx;
+  font-weight: 300;
+  color: #ffffff;
+  text-align: right;
+  word-break: break-all;
+  letter-spacing: 2rpx;
+}
+
+/* ===== 按键区 ===== */
+.keys {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.row {
+  display: flex;
+  gap: 24rpx;
+}
+
+.key {
+  flex: 1;
+  height: 130rpx;
+  line-height: 130rpx;
+  text-align: center;
+  background: linear-gradient(145deg, #1e1d28, #22212e);
+  border-radius: 28rpx;
+  font-size: 44rpx;
+  color: #e8e6f0;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+  transition: all 0.15s;
+}
+
+.key-wide {
+  flex: 2;
+}
+
+.key-fn {
+  background: linear-gradient(145deg, #2a2838, #302e42);
+  color: #a89bff;
+  font-weight: 500;
+}
+
+.key-op {
+  background: linear-gradient(145deg, rgba(123, 91, 255, 0.3), rgba(168, 155, 255, 0.2));
+  color: #a89bff;
+  font-size: 52rpx;
+  font-weight: 600;
+}
+
+.key-eq {
+  background: linear-gradient(135deg, #7b5bff, #a89bff);
+  color: #ffffff;
+  font-size: 52rpx;
+  font-weight: 600;
+  flex: 1;
+  box-shadow: 0 4rpx 20rpx rgba(123, 91, 255, 0.4);
+}
+
+.key-hover {
+  opacity: 0.6;
+  transform: scale(0.96);
+}
+
+/* ===== 高级面板切换按钮 ===== */
+.adv-toggle {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 24rpx;
+  padding: 14rpx 40rpx;
+  font-size: 24rpx;
+  color: #a89bff;
+  background: rgba(123, 91, 255, 0.12);
+  border: 2rpx solid rgba(139, 106, 255, 0.4);
+  border-radius: 40rpx;
+}
+
+.adv-toggle-hover {
+  opacity: 0.7;
+  transform: scale(0.96);
+}
+
+/* ===== 高级面板 ===== */
+.adv-panel {
+  margin-bottom: 32rpx;
+  padding: 24rpx;
+  background: linear-gradient(145deg, #1a1922, #1e1d28);
+  border-radius: 24rpx;
+  border: 1rpx solid rgba(139, 106, 255, 0.15);
+}
+
+.adv-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.adv-row:last-child {
+  margin-bottom: 0;
+}
+
+.adv-key {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: rgba(123, 91, 255, 0.08);
+  border: 2rpx solid rgba(139, 106, 255, 0.2);
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  color: #a89bff;
+}
+
+.adv-key-hover {
+  opacity: 0.6;
+  transform: scale(0.95);
+}

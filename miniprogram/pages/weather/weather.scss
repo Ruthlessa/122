@@ -1,0 +1,229 @@
+page {
+  background: #14131a;
+  color: #e8e6f0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+
+.page {
+  padding: 32rpx 32rpx 60rpx;
+  box-sizing: border-box;
+  min-height: 100vh;
+  transition: background 0.6s;
+}
+
+/* ===== 天气动态背景 ===== */
+.bg-default { background: #14131a; }
+
+.bg-sunny {
+  background: linear-gradient(180deg, #1a2a4a 0%, #2a3a5a 40%, #3a4a6a 100%);
+}
+
+.bg-clear {
+  background: linear-gradient(180deg, #0a1a3a 0%, #1a2a4a 40%, #2a3a5a 100%);
+}
+
+.bg-cloudy {
+  background: linear-gradient(180deg, #1a2030 0%, #2a3040 40%, #3a4050 100%);
+}
+
+.bg-fog {
+  background: linear-gradient(180deg, #2a2a30 0%, #3a3a40 40%, #4a4a50 100%);
+}
+
+.bg-rain {
+  background: linear-gradient(180deg, #0a1a2a 0%, #1a2a3a 40%, #2a3a4a 100%);
+}
+
+.bg-snow {
+  background: linear-gradient(180deg, #2a3a4a 0%, #3a4a5a 40%, #4a5a6a 100%);
+}
+
+.bg-thunder {
+  background: linear-gradient(180deg, #1a0a2a 0%, #2a1a3a 40%, #3a2a4a 100%);
+}
+
+/* ===== 搜索 ===== */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: linear-gradient(145deg, #1e1d28, #22212e);
+  border: 2rpx solid rgba(139, 106, 255, 0.2);
+  border-radius: 42rpx;
+  padding: 20rpx 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 56rpx;
+  font-size: 28rpx;
+  color: #e8e6f0;
+}
+
+.search-ph {
+  color: #5a5868;
+}
+
+.search-btn {
+  padding: 14rpx 36rpx;
+  background: linear-gradient(135deg, #7b5bff, #a89bff);
+  color: #ffffff;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  flex: none;
+  box-shadow: 0 4rpx 16rpx rgba(123, 91, 255, 0.3);
+}
+
+/* ===== 当前天气卡片 ===== */
+.current {
+  background: linear-gradient(160deg, #1e1d28, #2a2545);
+  border-radius: 36rpx;
+  padding: 56rpx 40rpx;
+  margin-top: 48rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.3);
+}
+
+.current-area {
+  font-size: 28rpx;
+  color: #9a98ad;
+  margin-bottom: 20rpx;
+}
+
+.current-emoji {
+  font-size: 96rpx;
+  line-height: 1.2;
+  margin-bottom: 8rpx;
+}
+
+.current-temp {
+  font-size: 140rpx;
+  font-weight: 200;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -4rpx;
+}
+
+.current-desc {
+  font-size: 34rpx;
+  color: #a89bff;
+  margin-top: 8rpx;
+  font-weight: 500;
+}
+
+.current-meta {
+  font-size: 26rpx;
+  color: #9a98ad;
+  margin-top: 20rpx;
+}
+
+/* ===== 网格 2x2 ===== */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 48rpx;
+  justify-content: space-between;
+}
+
+.grid-item {
+  width: 48%;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 24rpx;
+  padding: 32rpx 20rpx;
+  text-align: center;
+  margin-bottom: 16rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.05);
+}
+
+.grid-label {
+  font-size: 22rpx;
+  color: #6f6d80;
+  margin-bottom: 12rpx;
+}
+
+.grid-value {
+  font-size: 32rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ===== 区块标题 ===== */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 48rpx 0 24rpx;
+}
+
+/* ===== 预报列表 ===== */
+.forecast-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.forecast-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: linear-gradient(145deg, #1e1d28, #22212e);
+  padding: 32rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+.forecast-date {
+  font-size: 26rpx;
+  color: #9a98ad;
+  flex: 1;
+}
+
+.forecast-emoji {
+  font-size: 40rpx;
+  flex: none;
+  width: 60rpx;
+  text-align: center;
+}
+
+.forecast-desc {
+  font-size: 26rpx;
+  color: #e8e6f0;
+  flex: 1;
+  text-align: center;
+}
+
+.forecast-temp {
+  font-size: 26rpx;
+  color: #a89bff;
+  font-weight: 600;
+  flex: 1;
+  text-align: right;
+}
+
+/* ===== 错误 / 加载 ===== */
+.error-box {
+  padding: 120rpx 0;
+  text-align: center;
+}
+
+.error-title {
+  font-size: 32rpx;
+  color: #9a98ad;
+  margin-bottom: 12rpx;
+}
+
+.error-sub {
+  font-size: 24rpx;
+  color: #5a5868;
+}
+
+.loading {
+  padding: 60rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: #6f6d80;
+}

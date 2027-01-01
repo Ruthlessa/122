@@ -1,0 +1,66 @@
+<navigation-bar title="计算器" back="{{false}}" color="#ffffff" background="#14131a"></navigation-bar>
+
+<view class="page">
+  <!-- 显示区 -->
+  <view class="display">
+    <view class="display-text">{{display}}</view>
+  </view>
+
+  <!-- 高级面板切换 -->
+  <view class="adv-toggle" hover-class="adv-toggle-hover" bindtap="toggleAdvanced">
+    {{advanced ? '− 收起高级' : '+ 高级功能'}}
+  </view>
+
+  <!-- 高级面板（sin/cos/tan/log/ln/√/x²/1/x/π/e/x^y） -->
+  <view class="adv-panel" wx:if="{{advanced}}">
+    <view class="adv-row">
+      <view class="adv-key" hover-class="adv-key-hover" data-fn="sin" bindtap="onAdvanced">sin</view>
+      <view class="adv-key" hover-class="adv-key-hover" data-fn="cos" bindtap="onAdvanced">cos</view>
+      <view class="adv-key" hover-class="adv-key-hover" data-fn="tan" bindtap="onAdvanced">tan</view>
+      <view class="adv-key" hover-class="adv-key-hover" data-fn="log" bindtap="onAdvanced">log</view>
+    </view>
+    <view class="adv-row">
+      <view class="adv-key" hover-class="adv-key-hover" data-fn="ln" bindtap="onAdvanced">ln</view>
+      <view class="adv-key" hover-class="adv-key-hover" data-fn="sqrt" bindtap="onAdvanced">√</view>
+      <view class="adv-key" hover-class="adv-key-hover" data-fn="square" bindtap="onAdvanced">x²</view>
+      <view class="adv-key" hover-class="adv-key-hover" data-fn="inverse" bindtap="onAdvanced">1/x</view>
+    </view>
+    <view class="adv-row">
+      <view class="adv-key" hover-class="adv-key-hover" data-c="pi" bindtap="onConst">π</view>
+      <view class="adv-key" hover-class="adv-key-hover" data-c="e" bindtap="onConst">e</view>
+      <view class="adv-key" hover-class="adv-key-hover" data-op="^" bindtap="onOperator">x^y</view>
+      <view class="adv-key" hover-class="adv-key-hover" bindtap="onNegate">±</view>
+    </view>
+  </view>
+
+  <!-- 基础按键区 -->
+  <view class="keys">
+    <view class="row">
+      <view class="key key-fn" hover-class="key-hover" bindtap="onClear">C</view>
+      <view class="key key-fn" hover-class="key-hover" data-op="÷" bindtap="onOperator">÷</view>
+      <view class="key key-fn" hover-class="key-hover" data-op="×" bindtap="onOperator">×</view>
+      <view class="key key-fn" hover-class="key-hover" data-op="-" bindtap="onOperator">−</view>
+    </view>
+    <view class="row">
+      <view class="key" hover-class="key-hover" data-d="7" bindtap="onDigit">7</view>
+      <view class="key" hover-class="key-hover" data-d="8" bindtap="onDigit">8</view>
+      <view class="key" hover-class="key-hover" data-d="9" bindtap="onDigit">9</view>
+      <view class="key key-op" hover-class="key-hover" data-op="+" bindtap="onOperator" style="grid-row: span 2">+</view>
+    </view>
+    <view class="row">
+      <view class="key" hover-class="key-hover" data-d="4" bindtap="onDigit">4</view>
+      <view class="key" hover-class="key-hover" data-d="5" bindtap="onDigit">5</view>
+      <view class="key" hover-class="key-hover" data-d="6" bindtap="onDigit">6</view>
+    </view>
+    <view class="row">
+      <view class="key" hover-class="key-hover" data-d="1" bindtap="onDigit">1</view>
+      <view class="key" hover-class="key-hover" data-d="2" bindtap="onDigit">2</view>
+      <view class="key" hover-class="key-hover" data-d="3" bindtap="onDigit">3</view>
+      <view class="key key-eq" hover-class="key-hover" bindtap="onEqual" style="grid-row: span 2">=</view>
+    </view>
+    <view class="row">
+      <view class="key key-wide" hover-class="key-hover" data-d="0" bindtap="onDigit">0</view>
+      <view class="key" hover-class="key-hover" data-d="." bindtap="onDigit">.</view>
+    </view>
+  </view>
+</view>

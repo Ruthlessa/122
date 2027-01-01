@@ -1,0 +1,64 @@
+<navigation-bar title="天气" back="{{false}}" color="#ffffff" background="#14131a"></navigation-bar>
+
+<view class="page {{weatherBg}}">
+  <!-- 搜索城市 -->
+  <view class="search">
+    <input
+      class="search-input"
+      value="{{city}}"
+      placeholder="输入城市名"
+      placeholder-class="search-ph"
+      confirm-type="search"
+      bindinput="onInput"
+      bindconfirm="onSearch"
+    />
+    <view class="search-btn" bindtap="onSearch">查询</view>
+  </view>
+
+  <!-- 当前天气 -->
+  <view class="current" wx:if="{{!error}}">
+    <view class="current-area">{{areaName}}</view>
+    <view class="current-emoji">{{weatherEmoji}}</view>
+    <view class="current-temp">{{tempC}}°</view>
+    <view class="current-desc">{{desc}}</view>
+    <view class="current-meta">体感 {{feelsLike}}° · 湿度 {{humidity}}%</view>
+
+    <view class="grid">
+      <view class="grid-item">
+        <view class="grid-label">💨 风速</view>
+        <view class="grid-value">{{windSpeed}} km/h</view>
+      </view>
+      <view class="grid-item">
+        <view class="grid-label">🌡️ 气压</view>
+        <view class="grid-value">{{pressure}} hPa</view>
+      </view>
+      <view class="grid-item">
+        <view class="grid-label">👁️ 能见度</view>
+        <view class="grid-value">{{visibility}} km</view>
+      </view>
+      <view class="grid-item">
+        <view class="grid-label">☀️ 紫外线</view>
+        <view class="grid-value">{{uvIndex}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未来 3 天 -->
+  <view class="section-title" wx:if="{{forecast.length}}">未来 3 天</view>
+  <view class="forecast-list" wx:if="{{forecast.length}}">
+    <view class="forecast-item" wx:for="{{forecast}}" wx:key="date">
+      <view class="forecast-date">{{item.dateLabel}}</view>
+      <view class="forecast-emoji">{{item.emoji}}</view>
+      <view class="forecast-desc">{{item.desc}}</view>
+      <view class="forecast-temp">{{item.minC}}° ~ {{item.maxC}}°</view>
+    </view>
+  </view>
+
+  <!-- 错误态 -->
+  <view class="error-box" wx:if="{{error}}">
+    <view class="error-title">天气获取失败</view>
+    <view class="error-sub">请检查网络后重试</view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+</view>

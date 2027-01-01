@@ -1,0 +1,262 @@
+page {
+  background: #14131a;
+  color: #e8e6f0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+
+.page {
+  padding: 32rpx 32rpx 48rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 品牌区 ===== */
+.brand {
+  padding: 0 0 32rpx;
+}
+
+.brand-title {
+  font-size: 56rpx;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+  background: linear-gradient(135deg, #8f7bff 0%, #d66bff 55%, #ff5e9c 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.brand-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #6f6d80;
+  letter-spacing: 3rpx;
+}
+
+.brand-date {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #8f8ca3;
+}
+
+/* ===== 搜索 ===== */
+.search {
+  display: flex;
+  align-items: center;
+  height: 84rpx;
+  padding: 0 28rpx;
+  background: linear-gradient(145deg, #1e1d28, #22212e);
+  border: 2rpx solid rgba(139, 106, 255, 0.2);
+  border-radius: 42rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+  transition: border-color 0.25s;
+}
+
+.search-focus {
+  border-color: rgba(139, 106, 255, 0.65);
+}
+
+.search-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+  border: 3rpx solid #6f6d80;
+  border-radius: 50%;
+  position: relative;
+  flex: none;
+}
+
+.search-icon::after {
+  content: '';
+  position: absolute;
+  right: -8rpx;
+  bottom: -6rpx;
+  width: 12rpx;
+  height: 3rpx;
+  background: #6f6d80;
+  transform: rotate(45deg);
+  border-radius: 2rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #e8e6f0;
+}
+
+.search-ph {
+  color: #5a5868;
+}
+
+.search-clear {
+  width: 44rpx;
+  height: 44rpx;
+  margin-left: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+  color: #cfcdd9;
+  border-radius: 50%;
+  font-size: 30rpx;
+  line-height: 1;
+  flex: none;
+}
+
+/* ===== 分类横滑 ===== */
+.cats {
+  margin: 32rpx 0 16rpx;
+  white-space: nowrap;
+}
+
+.cats-inner {
+  display: inline-flex;
+  padding: 4rpx;
+}
+
+.cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 14rpx 32rpx;
+  margin-right: 16rpx;
+  background: linear-gradient(145deg, #1e1d28, #22212e);
+  color: #9a98ad;
+  font-size: 26rpx;
+  border: 2rpx solid transparent;
+  border-radius: 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  transition: all 0.2s;
+}
+
+.cat-active {
+  background: linear-gradient(135deg, rgba(123, 91, 255, 0.3), rgba(168, 155, 255, 0.2));
+  color: #a89bff;
+  border-color: rgba(139, 106, 255, 0.6);
+}
+
+/* 展开 / 收起按钮 */
+.list-toggle {
+  display: block;
+  width: fit-content;
+  margin: 40rpx auto 16rpx;
+  padding: 20rpx 56rpx;
+  font-size: 26rpx;
+  color: #a89bff;
+  background: rgba(123, 91, 255, 0.15);
+  border: 2rpx solid rgba(139, 106, 255, 0.5);
+  border-radius: 48rpx;
+  white-space: nowrap;
+}
+
+.list-toggle-hover {
+  opacity: 0.7;
+  transform: scale(0.96);
+}
+
+/* ===== 板块标题行 ===== */
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 40rpx 0 24rpx;
+}
+
+.section-row .section-title {
+  border-left: 8rpx solid #8f7bff;
+  padding-left: 16rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.count-text {
+  font-size: 22rpx;
+  color: #6f6d80;
+}
+
+/* ===== 三列正方形网格 ===== */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.cell {
+  position: relative;
+  width: calc((100% - 32rpx) / 3);
+  aspect-ratio: 1 / 1;
+  border-radius: 24rpx;
+  overflow: hidden;
+  background: linear-gradient(145deg, #1e1d28, #22212e);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.25);
+}
+
+.cell-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cell-err {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  color: #6f6d80;
+}
+
+.cell-save {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  padding: 6rpx 16rpx;
+  font-size: 20rpx;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  border-radius: 24rpx;
+}
+
+/* ===== 后备说明 ===== */
+.back-note {
+  margin: 0 4rpx 24rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #6f6d80;
+}
+
+.gh-head {
+  margin-top: 56rpx;
+}
+
+/* ===== 空态 / 底部 ===== */
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  color: #9a98ad;
+}
+
+.empty-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #6f6d80;
+}
+
+.footer {
+  padding: 40rpx 0 16rpx;
+  text-align: center;
+  color: #5a5868;
+  font-size: 22rpx;
+}
+
+/* 保存相册用隐藏画布 */
+.save-canvas {
+  position: fixed;
+  left: -9999rpx;
+  top: 0;
+  width: 340px;
+  height: 340px;
+}

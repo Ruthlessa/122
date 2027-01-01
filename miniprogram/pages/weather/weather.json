@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar"
+  },
+  "navigationBarTitleText": "天气",
+  "navigationBarBackgroundColor": "#14131a",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#14131a",
+  "backgroundTextStyle": "light"
+}

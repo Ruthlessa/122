@@ -1,0 +1,60 @@
+<navigation-bar title="我的" back="{{false}}" color="#ffffff" background="#14131a"></navigation-bar>
+
+<view class="page">
+  <!-- 用户信息 -->
+  <view class="user-card">
+    <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+      <image wx:if="{{user.avatar}}" class="avatar" src="{{user.avatar}}" mode="aspectFill" />
+      <view wx:else class="avatar-default">选头像</view>
+    </button>
+    <view class="user-info">
+      <input
+        class="nick-input"
+        type="nickname"
+        value="{{user.nick}}"
+        placeholder="点击设置昵称"
+        placeholder-class="ph"
+        bind:change="onNickInput"
+        bind:blur="onNickInput"
+      />
+      <view class="user-sub">纯前端 · 零域名 · 收藏保存在本机</view>
+    </view>
+  </view>
+
+  <!-- 我的收藏 -->
+  <view class="section-title">我的收藏</view>
+  <view class="favs" wx:if="{{favs.length > 0}}">
+    <view
+      class="fav-cell"
+      wx:for="{{favs}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <image class="fav-img" src="{{item.thumb}}" mode="aspectFill" lazy-load />
+      <view class="fav-remove" data-id="{{item.id}}" catchtap="removeFav">×</view>
+    </view>
+  </view>
+  <view class="empty" wx:else>
+    <view class="empty-title">还没有收藏</view>
+    <view class="empty-sub">在壁纸 / 头像 / 图库详情页点「收藏」即可</view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="cells">
+    <view class="cell-row" hover-class="row-hover" bindtap="clearFavs">
+      <text>清空收藏</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="cell-row" hover-class="row-hover" bindtap="onAbout">
+      <text>关于</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="cell-row">
+      <text>版本</text>
+      <text class="cell-value">v1.0.0</text>
+    </view>
+  </view>
+
+  <view class="footer">无情壁纸头像 · 让你冷峻的手机更有温度</view>
+</view>

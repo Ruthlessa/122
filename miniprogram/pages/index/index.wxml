@@ -1,0 +1,114 @@
+<navigation-bar title="无情壁纸头像" back="{{false}}" color="#ffffff" background="#14131a"></navigation-bar>
+
+<view class="page">
+  <!-- 品牌区 -->
+  <view class="brand">
+    <view class="brand-title">无情头像</view>
+    <view class="brand-sub">WUQING · 高清动漫 · 二次元头像精选</view>
+    <view class="brand-date">{{dateText}} · 每日更新</view>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search {{keyword ? 'search-focus' : ''}}">
+    <view class="search-icon"></view>
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜索头像"
+      placeholder-class="search-ph"
+      confirm-type="search"
+      bindinput="onInput"
+      bindconfirm="onConfirm"
+    />
+    <view wx:if="{{keyword}}" class="search-clear" bindtap="onClear">×</view>
+  </view>
+
+  <!-- 分类横滑 -->
+  <scroll-view class="cats" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="cats-inner">
+      <view
+        class="cat {{activeCategory === item ? 'cat-active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="*this"
+        data-cat="{{item}}"
+        bindtap="switchCategory"
+      >
+        {{item}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 主图集 -->
+  <view class="section-row">
+    <view class="section-title">全部头像</view>
+    <view class="count-text">{{listShown}} / {{total}} 张</view>
+  </view>
+  <view class="grid">
+    <view
+      class="cell"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <image
+        wx:if="{{!errMap[item.id]}}"
+        class="cell-img"
+        src="{{item.thumb}}"
+        mode="aspectFill"
+        lazy-load
+        data-id="{{item.id}}"
+        binderror="onImgError"
+      />
+      <view wx:else class="cell-err">暂不可用</view>
+      <view class="cell-save" data-id="{{item.id}}" catchtap="saveFromCell">存</view>
+    </view>
+  </view>
+
+  <!-- 空态 -->
+  <view class="empty" wx:if="{{empty && !loading}}">
+    <view class="empty-title">没有找到相关内容</view>
+    <view class="empty-sub">换个关键词或分类试试吧</view>
+  </view>
+
+  <!-- 展开 / 收起按钮（主图集 + 后备图集一起控制） -->
+  <view class="list-toggle" hover-class="list-toggle-hover" bindtap="toggleList">
+    {{listOpen ? '收起 ▲' : '展开全部 ▼（还有 ' + (total - listShown + ghTotal - ghList.length) + ' 张）'}}
+  </view>
+
+  <!-- 主图集底部状态 -->
+  <view class="footer" wx:if="{{loading}}">正在加载…</view>
+
+  <!-- 开源后备图集 -->
+  <block wx:if="{{listOpen}}">
+    <view class="section-row gh-head">
+      <view class="section-title">开源后备 · 精选图集</view>
+      <view class="count-text">{{ghTotal}} 张</view>
+    </view>
+    <view class="back-note">后备图源（jsdelivr 镜像），网络波动时偶发加载失败，缺失图自动占位，不影响其它图</view>
+    <view class="grid">
+      <view
+        class="cell"
+        wx:for="{{ghList}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goDetail"
+      >
+        <image
+          wx:if="{{!ghErrMap[item.id]}}"
+          class="cell-img"
+          src="{{item.thumb}}"
+          mode="aspectFill"
+          lazy-load
+          data-id="{{item.id}}"
+          binderror="onGhImgError"
+        />
+        <view wx:else class="cell-err">暂不可用</view>
+        <view class="cell-save" data-id="{{item.id}}" catchtap="saveFromCell">存</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 保存相册用隐藏画布 -->
+  <canvas type="2d" id="saveCanvas" class="save-canvas"></canvas>
+</view>

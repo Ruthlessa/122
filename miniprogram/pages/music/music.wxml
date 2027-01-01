@@ -1,0 +1,107 @@
+<navigation-bar title="音乐解析" back="{{false}}" color="#ffffff" background="#14131a"></navigation-bar>
+
+<view class="page">
+  <!-- 搜索框 -->
+  <view class="search">
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜索歌曲 / 歌手"
+      placeholder-class="search-ph"
+      confirm-type="search"
+      bindinput="onInput"
+      bindconfirm="doSearch"
+    />
+    <view wx:if="{{keyword}}" class="search-clear" bindtap="onClear">×</view>
+    <view class="search-btn" bindtap="doSearch">搜索</view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="section-title" wx:if="{{searched}}">搜索结果（{{songs.length}} 首）</view>
+  <view class="song-list" wx:if="{{songs.length}}">
+    <view
+      class="song-item"
+      wx:for="{{songs}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="pickSong"
+    >
+      <view class="song-info">
+        <view class="song-name">{{item.name}}</view>
+        <view class="song-artist">{{item.artists.join(' / ')}} · {{item.album}}</view>
+      </view>
+      <view class="song-play-icon">▶</view>
+    </view>
+  </view>
+
+  <!-- 空态 -->
+  <view class="empty" wx:if="{{searched && !songs.length && !searching}}">
+    <view class="empty-title">没有找到相关歌曲</view>
+    <view class="empty-sub">换个关键词试试吧</view>
+  </view>
+
+  <view class="loading" wx:if="{{searching}}">搜索中…</view>
+
+  <!-- 播放器面板 -->
+  <view class="player" wx:if="{{player.url}}">
+    <view class="player-head">
+      <image wx:if="{{player.pic}}" class="player-pic" src="{{player.pic}}" mode="aspectFill" />
+      <view class="player-meta">
+        <view class="player-name">{{player.name}}</view>
+        <view class="player-artist">{{player.artist}}</view>
+      </view>
+      <view class="player-toggle" hover-class="player-toggle-hover" bindtap="togglePlay">
+        {{player.playing ? '❚❚' : '▶'}}
+      </view>
+    </view>
+
+    <!-- 进度条 -->
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{player.progress}}%"></view>
+    </view>
+    <view class="progress-text">
+      {{player.currentTime}}s / {{player.duration}}s
+    </view>
+
+    <!-- 下载按钮（复制链接到剪贴板） -->
+    <view class="download-row">
+      <view class="download-btn" hover-class="download-btn-hover" bindtap="downloadSong">
+        {{player.saved ? '✓ 链接已复制' : '⬇ 复制下载链接'}}
+      </view>
+    </view>
+
+    <!-- 歌词 -->
+    <scroll-view class="lyric-box" scroll-y scroll-into-view="lyric-{{player.lyricIndex}}">
+      <view
+        class="lyric-line {{index === player.lyricIndex ? 'lyric-active' : ''}}"
+        wx:for="{{player.lyricLines}}"
+        wx:key="index"
+        id="lyric-{{index}}"
+      >
+        {{item}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 已下载列表 -->
+  <view class="section-title" wx:if="{{downloadedList.length}}">已下载（{{downloadedList.length}} 首，可离线播放）</view>
+  <view class="song-list" wx:if="{{downloadedList.length}}">
+    <view
+      class="song-item"
+      wx:for="{{downloadedList}}"
+      wx:key="savedPath"
+      data-path="{{item.savedPath}}"
+      data-name="{{item.name}}"
+      data-artist="{{item.artist}}"
+      bindtap="playDownloaded"
+    >
+      <view class="song-info">
+        <view class="song-name">{{item.name}}</view>
+        <view class="song-artist">{{item.artist}} · 已下载</view>
+      </view>
+      <view class="song-play-icon">▶</view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loadingSong}}">解析中…</view>
+</view>
